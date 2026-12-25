@@ -88,13 +88,13 @@ async function show() {
   $("problems").replaceChildren(...result.problems.map((p) => make("li", sentence(p), p.sure ? "" : "unsure")))
   const count = all().length, psu = chosen.psu?.[0]?.specs?.watts, missing = kinds.filter(([kind]) => !chosen[kind]?.length && kind != "gpu" && kind != "cooler").map(([, name]) => t(name))
   $("fits").textContent = !count ? t("Choose a part to start.") : bad.size ? t("These parts do not fit together.") : result.problems.length ? t("Ask the shop before you buy.") : missing.length ? t("Fits so far. Still missing:") + " " + missing.join(", ") : t("Everything fits.")
-  $("fits").className = bad.size ? "bad" : ""
+  $("fits").className = !count ? "" : bad.size ? "bad" : result.problems.length ? "ask" : missing.length ? "" : "ok"
+  $("count").textContent = kinds.filter(([kind]) => chosen[kind]?.length).length + " / " + kinds.length
   $("total").textContent = money(result.price)
   const watts = parseFloat(psu) || 0
-  $("power").hidden = !result.watts
   $("need").textContent = result.watts + " W"
-  $("have").textContent = watts ? t("of") + " " + watts + " W" : ""
-  $("bar").max = watts || result.watts * 1.6; $("bar").value = result.watts
+  $("have").textContent = watts ? "/ " + watts + " W" : ""
+  $("bar").max = watts || result.watts * 1.6 || 1; $("bar").value = result.watts
   $("bar").className = watts && result.watts > watts ? "over" : ""
   $("buy").hidden = !S.buy || !count || bad.size > 0
   if (S.buy) $("buy").href = S.buy + (S.buy.includes("?") ? "&" : "?") + "parts=" + ids(all()).map(encodeURIComponent).join(",")
@@ -123,5 +123,6 @@ $("share").onclick = async () => {
   try { await navigator.clipboard.writeText(location.href); $("share").textContent = t("Link copied") } catch { prompt(t("Copy this link"), location.href) }
   setTimeout(() => { $("share").textContent = t("Copy the link of this PC") }, 3000)
 }
+$("error").onclick = () => say("")
 addEventListener("hashchange", () => restore().then(show).catch((error) => say(error.message)))
-restore().then(show).catch((error) => say(error.message))
+restore().then(show).catch((error) => say(error.message)).finally(() => { document.querySelector("main").hidden = false })

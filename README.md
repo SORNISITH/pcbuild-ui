@@ -1,6 +1,6 @@
 # pcbuild-ui: Page for pcbuild-api
 
-One page where customers choose the parts of a PC. A drawing of the open case fills up with each part, and parts that do not fit say why. The address holds the whole PC, so it can be sent to a friend.
+One page where customers choose the parts of a PC. A drawing of the open case fills up with each part, the list next to it says what does not fit and why. The address holds the whole PC, so it can be sent to a friend.
 
 ![PC builder](screenshot.png)
 
@@ -54,4 +54,5 @@ r.GET("/cart/parts", auth.RequireAuth(), func(c *gin.Context) {
 ## Limits
 
 - Kinds of parts: `cpu` `board` `cooler` `ram` `gpu` `storage` `psu` `case`. Other kinds are not on the page.
+- Colors: `--primary` `--on` buttons and links, `--board` `--copper` drawing, `--bg` `--panel` `--head` areas. Before v0.2.0: `--steel` `--ink`.
 - The drawing shows 4 memory modules and 2 drives.
