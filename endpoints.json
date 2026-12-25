@@ -1,0 +1,3 @@
+[
+  {"method": "GET", "path": "/pcbuild", "label": "PC builder", "description": "Choose parts that fit.", "expect_status": 200, "expect_body": "<title>"}
+]

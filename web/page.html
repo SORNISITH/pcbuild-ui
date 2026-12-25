@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{.Config.Lang}}" data-theme="{{.Config.Theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Config.Title}}</title>
+<link rel="stylesheet" href="{{.Base}}/web/pcbuild.css">
+<style>:root{--scale:{{.Config.Scale}}}{{.CSS}}</style>
+</head>
+<body class="{{.Mode}}">
+<main>
+<section class="picture" aria-hidden="true">
+<svg id="pc" viewBox="0 0 700 690" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g data-kind="case"><path d="M24 30h652v640H24z"/><path d="M24 530h652M70 670v14h70v-14M560 670v14h70v-14"/><path d="M40 60v440" stroke-dasharray="3 9"/><g transform="translate(604 150)"><circle r="52"/><circle r="13"/><path d="M0-13C22-40 40-30 44-12M13 0c27 22 17 40-1 44M0 13c-22 27-40 17-44-1M-13 0c-27-22-17-40 1-44"/></g><g transform="translate(604 275)"><circle r="52"/><circle r="13"/><path d="M0-13C22-40 40-30 44-12M13 0c27 22 17 40-1 44M0 13c-22 27-40 17-44-1M-13 0c-27-22-17-40 1-44"/></g><g transform="translate(604 400)"><circle r="52"/><circle r="13"/><path d="M0-13C22-40 40-30 44-12M13 0c27 22 17 40-1 44M0 13c-22 27-40 17-44-1M-13 0c-27-22-17-40 1-44"/></g></g>
+  <g data-kind="board"><path d="M92 62h388v448H92z"/><path d="M92 90H66v96h26M110 330h150M110 348h110M110 480h230M300 480l18-22h140M462 300v110" class="wire"/><path d="M366 92h76v180h-76z" class="slot"/><path d="M194 142h112v112H194z" class="slot"/><path d="M130 366h236v13H130zM130 440h236v13H130z" class="slot"/></g>
+  <g data-kind="cpu"><path d="M206 154h88v88h-88z"/><path d="M222 170h56v56h-56z"/><path d="M212 236l7 0" /></g>
+  <g data-kind="cooler"><path d="M172 120h156v156H172z"/><circle cx="250" cy="198" r="68"/><circle cx="250" cy="198" r="19"/><path d="M250 179c26-34 50-20 54-2M269 198c34 26 20 50 2 54M250 217c-26 34-50 20-54 2M231 198c-34-26-20-50-2-54"/></g>
+  <g data-kind="ram" data-n="0"><rect x="372" y="98" width="11" height="168"/><path d="M377.5 112v18m0 12v18m0 12v18m0 12v18"/></g><g data-kind="ram" data-n="1"><rect x="389" y="98" width="11" height="168"/><path d="M394.5 112v18m0 12v18m0 12v18m0 12v18"/></g><g data-kind="ram" data-n="2"><rect x="406" y="98" width="11" height="168"/><path d="M411.5 112v18m0 12v18m0 12v18m0 12v18"/></g><g data-kind="ram" data-n="3"><rect x="423" y="98" width="11" height="168"/><path d="M428.5 112v18m0 12v18m0 12v18m0 12v18"/></g>
+  <g data-kind="gpu"><path d="M78 352h400v92H78zM78 340v118"/><circle cx="180" cy="398" r="35"/><circle cx="376" cy="398" r="35"/><path d="M252 380h52M252 398h52M252 416h52M130 444v14h150v-14"/></g>
+  <g data-kind="psu"><path d="M52 548h250v104H52z"/><circle cx="142" cy="600" r="41"/><circle cx="142" cy="600" r="12"/><path d="M212 572h66M212 592h66M212 612h40M302 580c40 0 40-40 40-66" /></g>
+  <g data-kind="storage" data-n="0"><rect x="440" y="560" width="150" height="34"/><circle cx="456" cy="577" r="5"/><path d="M476 577h92" transform="translate(0 0)"/></g><g data-kind="storage" data-n="1"><rect x="440" y="602" width="150" height="34"/><circle cx="456" cy="619" r="5"/><path d="M476 577h92" transform="translate(0 42)"/></g>
+</svg>
+</section>
+<div class="work">
+  <header><h1>{{.Config.Title}}</h1><p id="fits" role="status"></p></header>
+  <p id="error" class="error" role="alert"></p>
+  <ul id="problems"></ul>
+  <ol id="slots"></ol>
+  <footer>
+    <div><b id="total"></b><p id="power"><progress id="bar" aria-label="Power"></progress><span><span data-t>Needs</span> <span id="need"></span> <span id="have"></span></span></p></div>
+    <p class="do"><button type="button" id="share" hidden data-t>Copy the link of this PC</button><a id="buy" class="main" hidden data-t>Buy these parts</a></p>
+  </footer>
+</div>
+</main>
+<script type="application/json" id="settings">{{.Settings}}</script>
+<script type="module" src="{{.Base}}/web/pcbuild.js"></script>
+</body>
+</html>
