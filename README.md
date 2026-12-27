@@ -63,5 +63,5 @@ pcbuildui.Config{CSS: themeui.Dracula.CSS()}   // only this one
 ## Limits
 
 - Kinds of parts: `cpu` `board` `cooler` `ram` `gpu` `storage` `psu` `case`. Other kinds are not on the page.
-- Colors: `--primary` `--on` buttons and links, `--board` `--copper` drawing, `--bg` `--panel` `--head` areas. Before v0.2.0: `--steel` `--ink`.
+- Colors: `--primary` `--on` buttons and links, `--board` `--copper` drawing, `--bg` `--panel` `--head` areas.
 - The drawing shows 4 memory modules and 2 drives.
