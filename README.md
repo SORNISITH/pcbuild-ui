@@ -1,5 +1,7 @@
 # pcbuild-ui: Page for pcbuild-api
 
+**[Example](https://sornisith.github.io/example/pcbuild-ui)**
+
 One page where customers choose the parts of a PC. A drawing of the open case fills up with each part, the list next to it says what does not fit and why. The address holds the whole PC, so it can be sent to a friend.
 
 ![PC builder](screenshot.png)
